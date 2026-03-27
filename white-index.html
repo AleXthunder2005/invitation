@@ -1,0 +1,892 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=yes">
+  <title>Приглашение на свадьбу | Диана & Матвей</title>
+  <!-- Google Fonts & Font Awesome -->
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    /* ----- ROOT ПЕРЕМЕННЫЕ (цвета, шрифты) ----- */
+    :root {
+      --primary: #B5E4FF;        /* ключевой цвет фона/переходов */
+      --primary-dark: #8fc9e8;
+      --bg-light: #fffef7;
+      --text-main: #2c3e2f;
+      --text-soft: #4a5b4e;
+      --accent-gold: #c7a55b;
+      --accent-rose: #e8cfcf;
+      --card-bg: rgba(255, 255, 250, 0.92);
+      --shadow-sm: 0 12px 28px rgba(0, 0, 0, 0.05);
+      --font-serif: 'Cormorant Garamond', serif;
+      --font-sans: 'Montserrat', sans-serif;
+      --transition: all 0.6s cubic-bezier(0.2, 0.9, 0.3, 1.2);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: var(--primary);
+      font-family: var(--font-sans);
+      color: var(--text-main);
+      line-height: 1.45;
+      scroll-behavior: smooth;
+    }
+
+    .container {
+      max-width: 780px;
+      margin: 0 auto;
+      background: var(--bg-light);
+      box-shadow: 0 0 40px rgba(0, 0, 0, 0.08);
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* ----- Улучшенная анимация появления (более заметная) ----- */
+    .animate-on-scroll {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 0.8s cubic-bezier(0.2, 0.9, 0.3, 1.2), transform 0.8s cubic-bezier(0.2, 0.9, 0.3, 1.2);
+      will-change: transform, opacity;
+    }
+    .animate-on-scroll.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ----- Hero / фото с эффектом ----- */
+    .hero-photo {
+      position: relative;
+      width: 100%;
+      background: #d9ceb0;
+      overflow: hidden;
+      min-height: 380px;
+      display: flex;
+      align-items: flex-end;
+    }
+    .hero-photo img {
+      width: 100%;
+      height: auto;
+      display: block;
+      object-fit: cover;
+      transition: var(--transition);
+    }
+    .hero-photo::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 55%;
+      background: linear-gradient(to top, var(--primary), rgba(181, 228, 255, 0.4), transparent);
+      pointer-events: none;
+      mix-blend-mode: normal;
+      backdrop-filter: blur(1.2px);
+    }
+    .hero-photo::before {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 30%;
+      background: linear-gradient(to top, var(--primary), transparent);
+      pointer-events: none;
+      z-index: 1;
+    }
+    .photo-placeholder-text {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-family: var(--font-serif);
+      font-size: 1.3rem;
+      color: #fff6e5;
+      text-shadow: 0 2px 12px rgba(0,0,0,0.2);
+      background: rgba(0,0,0,0.2);
+      backdrop-filter: blur(4px);
+      padding: 8px 20px;
+      border-radius: 60px;
+      white-space: nowrap;
+      z-index: 2;
+      letter-spacing: 1px;
+    }
+    .hero-photo img[src]:not([src=""]) ~ .photo-placeholder-text {
+      display: none;
+    }
+
+    /* контентные секции */
+    section, .section-block {
+      padding: 2rem 1.8rem;
+      border-bottom: 1px solid rgba(0,0,0,0.03);
+    }
+    .section-title {
+      font-family: var(--font-serif);
+      font-size: 2rem;
+      font-weight: 600;
+      letter-spacing: 1px;
+      color: var(--text-main);
+      margin-bottom: 1.2rem;
+      position: relative;
+      display: inline-block;
+    }
+    .section-title:after {
+      content: '';
+      position: absolute;
+      bottom: -8px;
+      left: 0;
+      width: 60%;
+      height: 2px;
+      background: var(--accent-gold);
+      border-radius: 4px;
+    }
+
+    /* M&D логотип */
+    .monogram {
+      text-align: center;
+      padding: 1.2rem 1rem 0.2rem;
+      font-family: var(--font-serif);
+      font-size: 3.8rem;
+      font-weight: 700;
+      letter-spacing: 6px;
+      color: var(--text-main);
+      background: var(--bg-light);
+      word-break: keep-all;
+    }
+    .invite-text {
+      font-family: var(--font-serif);
+      font-size: 1.35rem;
+      line-height: 1.4;
+      text-align: center;
+      max-width: 90%;
+      margin: 0.8rem auto 0;
+      color: var(--text-soft);
+      font-style: italic;
+    }
+    .decor-element {
+      text-align: center;
+      margin: 1rem 0 0.5rem;
+      font-size: 1.8rem;
+      color: var(--accent-gold);
+      letter-spacing: 8px;
+    }
+
+    /* иконки с ссылками */
+    .info-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 2rem;
+      margin: 1.5rem 0;
+    }
+    .info-icon-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(181, 228, 255, 0.3);
+      padding: 10px 20px;
+      border-radius: 48px;
+      text-decoration: none;
+      color: var(--text-main);
+      font-weight: 500;
+      transition: var(--transition);
+      backdrop-filter: blur(2px);
+    }
+    .info-icon-link i {
+      font-size: 1.6rem;
+      color: var(--accent-gold);
+    }
+    .info-icon-link:hover {
+      background: var(--primary);
+      transform: scale(1.02);
+    }
+    .address-text {
+      font-size: 1.15rem;
+      text-align: center;
+      margin: 1rem 0 0.5rem;
+      background: #faf9f2;
+      padding: 0.8rem;
+      border-radius: 32px;
+    }
+
+    /* TIMELINE (вертикальный) */
+    .timeline {
+      display: flex;
+      flex-direction: column;
+      gap: 1.8rem;
+      margin: 1.8rem 0 1rem;
+      position: relative;
+      padding-left: 0.8rem;
+    }
+    .day-label {
+      font-family: var(--font-serif);
+      font-size: 1.7rem;
+      font-weight: 600;
+      margin: 1rem 0 0.2rem;
+      color: var(--accent-gold);
+      border-left: 4px solid var(--accent-gold);
+      padding-left: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .day-label i {
+      font-size: 1.5rem;
+      color: var(--accent-gold);
+    }
+    .timeline-item {
+      display: flex;
+      gap: 1rem;
+      align-items: flex-start;
+      background: #fdfbf6;
+      padding: 1rem 1rem 1rem 0.8rem;
+      border-radius: 28px;
+      box-shadow: var(--shadow-sm);
+    }
+    .timeline-icon {
+      background: var(--primary);
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.7rem;
+      color: #2c3e2f;
+      flex-shrink: 0;
+    }
+    .timeline-content h4 {
+      font-family: var(--font-serif);
+      font-size: 1.35rem;
+      font-weight: 700;
+      margin-bottom: 0.3rem;
+    }
+    .timeline-content p {
+      color: var(--text-soft);
+      font-size: 0.95rem;
+    }
+
+    /* таймер */
+    .timer-box {
+      background: linear-gradient(135deg, #fff6ea, #fff);
+      border-radius: 48px;
+      padding: 1.2rem 0.8rem;
+      text-align: center;
+      box-shadow: var(--shadow-sm);
+      margin: 1rem 0;
+    }
+    .timer-digits {
+      display: flex;
+      justify-content: center;
+      gap: 0.8rem;
+      flex-wrap: wrap;
+      font-family: var(--font-sans);
+      font-weight: 600;
+    }
+    .time-unit {
+      background: var(--primary);
+      padding: 0.6rem 1rem;
+      border-radius: 36px;
+      min-width: 85px;
+      text-align: center;
+      box-shadow: inset 0 1px 2px #fff8, 0 6px 12px rgba(0,0,0,0.05);
+    }
+    .time-number {
+      font-size: 1.8rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      color: #1e3b2c;
+    }
+    .time-label {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      font-weight: 500;
+    }
+
+    /* дресс-код круги - 10 цветов */
+    .color-circles {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin: 1.5rem 0 0.8rem;
+      justify-content: center;
+    }
+    .circle-bad {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      width: 70px;
+    }
+    .circle {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      border: 2px solid #fff;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      transition: transform 0.2s;
+    }
+    .circle-bad span {
+      font-size: 0.7rem;
+      font-weight: 500;
+      background: #eee7dd;
+      padding: 4px 8px;
+      border-radius: 40px;
+      text-align: center;
+    }
+    .avoid-text {
+      text-align: center;
+      margin-top: 6px;
+      font-weight: 500;
+      color: #b1624b;
+    }
+    .avoid-text i {
+      margin-right: 6px;
+    }
+
+    /* форма */
+    .guest-form {
+      background: #fffcf5;
+      border-radius: 36px;
+      padding: 1.5rem;
+      margin: 1rem 0;
+      box-shadow: var(--shadow-sm);
+    }
+    .form-group {
+      margin-bottom: 1.4rem;
+    }
+    label {
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+      font-size: 0.95rem;
+    }
+    input, select, textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 60px;
+      border: 1px solid #ddd8cc;
+      font-family: var(--font-sans);
+      font-size: 0.9rem;
+      transition: 0.2s;
+      background: white;
+    }
+    textarea {
+      border-radius: 24px;
+      resize: vertical;
+    }
+    .guest-input-wrapper {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+      background: #ffffff;
+      border-radius: 60px;
+      border: 1px solid #e2d9cd;
+      padding: 0 6px 0 12px;
+    }
+    .guest-input-wrapper i {
+      font-size: 1.2rem;
+      color: var(--accent-gold);
+    }
+    .guest-input-wrapper input {
+      border: none;
+      padding: 12px 0 12px 6px;
+      border-radius: 0;
+      flex: 1;
+    }
+    .guest-input-wrapper input:focus {
+      outline: none;
+    }
+    .error-msg {
+      color: #c0392b;
+      font-size: 0.7rem;
+      margin-top: 4px;
+      margin-left: 16px;
+    }
+    .checkbox-group {
+      flex-direction: row;
+      gap: 10px;
+      align-items: center;
+    }
+    button.submit-btn {
+      background: var(--primary);
+      border: none;
+      font-family: var(--font-serif);
+      font-weight: 600;
+      font-size: 1.2rem;
+      padding: 14px 28px;
+      border-radius: 60px;
+      width: 100%;
+      cursor: pointer;
+      transition: 0.2s;
+      color: #2c3e2f;
+      margin-top: 12px;
+      letter-spacing: 1px;
+    }
+    button.submit-btn:hover {
+      background: var(--primary-dark);
+      transform: scale(0.98);
+    }
+
+    /* футер */
+    .footer {
+      text-align: center;
+      padding: 2rem 1rem;
+      background: #e5f3ff;
+      font-size: 0.85rem;
+      color: #2e5c4b;
+      border-top: 1px solid #cfe3f5;
+    }
+    .footer i {
+      font-size: 1.4rem;
+      margin: 0 4px 8px;
+      color: var(--accent-gold);
+    }
+    hr {
+      margin: 0.5rem 0;
+      border: 0;
+      height: 1px;
+      background: linear-gradient(to right, transparent, var(--primary), transparent);
+    }
+
+    /* ===== МОБИЛЬНАЯ АДАПТАЦИЯ ===== */
+    @media (max-width: 640px) {
+      .container {
+        max-width: 100%;
+      }
+      section, .section-block {
+        padding: 1.6rem 1.2rem;
+      }
+      .monogram {
+        font-size: 2.8rem;
+        letter-spacing: 4px;
+        padding-top: 0.8rem;
+      }
+      .invite-text {
+        font-size: 1.2rem;
+        width: 90%;
+      }
+      .section-title {
+        font-size: 1.8rem;
+      }
+      .day-label {
+        font-size: 1.4rem;
+      }
+      .timeline-item {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        padding: 1rem;
+      }
+      .timeline-icon {
+        width: 45px;
+        height: 45px;
+        font-size: 1.4rem;
+      }
+      .timeline-content h4 {
+        font-size: 1.2rem;
+      }
+      .timer-digits {
+        gap: 0.5rem;
+      }
+      .time-unit {
+        min-width: 70px;
+        padding: 0.4rem 0.6rem;
+      }
+      .time-number {
+        font-size: 1.4rem;
+      }
+      .info-row {
+        gap: 1rem;
+        flex-direction: column;
+        align-items: center;
+      }
+      .info-icon-link {
+        width: 90%;
+        justify-content: center;
+      }
+      .address-text {
+        font-size: 1rem;
+      }
+      .circle-bad {
+        width: 60px;
+      }
+      .circle {
+        width: 40px;
+        height: 40px;
+      }
+      .guest-form {
+        padding: 1.2rem;
+      }
+      .guest-input-wrapper {
+        gap: 8px;
+        padding-left: 8px;
+      }
+      button.submit-btn {
+        font-size: 1rem;
+        padding: 12px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .monogram {
+        font-size: 2.3rem;
+        letter-spacing: 3px;
+      }
+      .invite-text {
+        font-size: 1.05rem;
+      }
+      .section-title {
+        font-size: 1.6rem;
+      }
+      .timeline-item {
+        gap: 0.6rem;
+      }
+      .time-unit {
+        min-width: 60px;
+      }
+      .time-number {
+        font-size: 1.2rem;
+      }
+      .time-label {
+        font-size: 0.6rem;
+      }
+      .circle-bad span {
+        font-size: 0.6rem;
+      }
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+  <!-- ФОТОГРАФИЯ (URL пуст, placeholder с эффектом) -->
+  <div class="hero-photo" id="heroPhoto">
+    <img src="./md.jpg" alt="Диана и Матвей" id="coupleImg" onerror="this.style.opacity='0';">
+    <div class="photo-placeholder-text">❤️ Диана & Матвей ❤️</div>
+  </div>
+
+  <!-- M&D и текст приглашения -->
+  <div class="monogram animate-on-scroll">M & D</div>
+  <div class="invite-text animate-on-scroll">
+    «С радостью приглашаем вас разделить с нами один из самых важных и счастливых дней нашей жизни — день нашей свадьбы!»
+  </div>
+  <div class="decor-element animate-on-scroll">
+    <i class="fas fa-heartbeat"></i>   <i class="fas fa-feather-alt"></i>   <i class="fas fa-heartbeat"></i>
+  </div>
+
+  <!-- Секция место проведения -->
+  <section class="animate-on-scroll">
+    <h2 class="section-title">Место встречи</h2>
+    <div class="address-text">
+      <i class="fas fa-map-marker-alt" style="color: var(--accent-gold); margin-right: 8px;"></i>
+      Торжество состоится <strong>08.08.2026</strong> по адресу: Минская область, Пуховичский район, д. Заречаны, 30а.
+    </div>
+    <div class="info-row">
+      <a href="https://zarechany.by/svadba-v-usadbe" target="_blank" rel="noopener noreferrer" class="info-icon-link">
+        <i class="fas fa-home"></i> <span>Экоусадьба "Заречаны"</span>
+      </a>
+      <a href="https://maps.google.com/?q=53.615481,27.579752" target="_blank" rel="noopener noreferrer" class="info-icon-link">
+        <i class="fas fa-location-dot"></i> <span>Google Карты</span>
+      </a>
+    </div>
+    <div class="address-text" style="background: transparent; font-style: italic;">
+      🌿 «Экоусадьба "Заречаны" — это прекрасное место на природе, где гармонично сочетаются комфорт и атмосфера уюта»
+    </div>
+  </section>
+
+  <!-- Свадебная программа + timeline -->
+  <section class="animate-on-scroll">
+    <h2 class="section-title">Свадебная программа</h2>
+    <p style="margin-bottom: 1rem; font-size: 1.05rem;">Этот день будет наполнен любовью, теплом и радостью, и нам будет особенно приятно провести его в кругу близких и дорогих людей.</p>
+    
+    <div class="day-label"><i class="fas fa-ring"></i> День первый — 8 августа</div>
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="timeline-icon"><i class="fas fa-glass-cheers"></i></div>
+        <div class="timeline-content">
+          <h4>Фуршет & Встреча гостей</h4>
+          <p>Уютный фуршет, тёплое общение, настрой на торжество.</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-icon"><i class="fas fa-ring"></i></div>
+        <div class="timeline-content">
+          <h4>Церемония бракосочетания</h4>
+          <p>Главное событие — момент, когда мы скажем «да» друг другу.</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-icon"><i class="fas fa-utensils"></i></div>
+        <div class="timeline-content">
+          <h4>Праздничный банкет</h4>
+          <p>После церемонии вас ждет праздничный банкет и приятная атмосфера, где мы вместе отметим начало нашей семейной истории.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="day-label"><i class="fas fa-leaf"></i> День второй — 9 августа</div>
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="timeline-icon"><i class="fas fa-drumstick-bite"></i></div>
+        <div class="timeline-content">
+          <h4>Свободная программа на природе</h4>
+          <p>Шашлыки, веселье, отдых на природе — продолжим радость в неформальной атмосфере.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Таймер -->
+  <section class="animate-on-scroll">
+    <h2 class="section-title">До нашей свадьбы осталось</h2>
+    <div class="timer-box">
+      <div class="timer-digits" id="countdownTimer">
+        <div class="time-unit"><span class="time-number" id="days">00</span><div class="time-label">Дней</div></div>
+        <div class="time-unit"><span class="time-number" id="hours">00</span><div class="time-label">Часов</div></div>
+        <div class="time-unit"><span class="time-number" id="minutes">00</span><div class="time-label">Минут</div></div>
+        <div class="time-unit"><span class="time-number" id="seconds">00</span><div class="time-label">Секунд</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Дресс-код (обновлённые цвета) -->
+  <section class="animate-on-scroll">
+    <h2 class="section-title">Дресс-код</h2>
+    <p>Просим вас поддержать атмосферу нашего праздника и, по возможности, придерживаться дресс-кода.</p>
+    <p style="margin-top: 10px;">Будем признательны, если вы воздержитесь от ярких оттенков в одежде. Предпочтение можно отдать спокойным, приглушённым или пастельным тонам, а также элегантным тёмным оттенкам.</p>
+    <p style="margin-top: 8px;">Отдельно просим дам по возможности воздержаться от полностью чёрных нарядов.</p>
+    <p>Спасибо за понимание и за то, что помогаете нам сделать этот день ещё более гармоничным и красивым!</p>
+    
+    <div class="color-circles">
+      <div class="circle-bad"><div class="circle" style="background: #FE0000;"></div><span>Красный</span></div>
+      <div class="circle-bad"><div class="circle" style="background: #FF7F00;"></div><span>Оранжевый</span></div>
+      <div class="circle-bad"><div class="circle" style="background: #FFFF01;"></div><span>Ярко-жёлтый</span></div>
+      <div class="circle-bad"><div class="circle" style="background: #80FF00;"></div><span>Лайм</span></div>
+      <div class="circle-bad"><div class="circle" style="background: #00FF01;"></div><span>Зелёный</span></div>
+      <div class="circle-bad"><div class="circle" style="background: #FF0080;"></div><span>Розовый</span></div>
+      <div class="circle-bad"><div class="circle" style="background: #FF01FF;"></div><span>Фуксия</span></div>
+      <div class="circle-bad"><div class="circle" style="background: #7F00FF;"></div><span>Фиолетовый</span></div>
+      <div class="circle-bad"><div class="circle" style="background: #0000FE;"></div><span>Синий</span></div>
+      <div class="circle-bad"><div class="circle" style="background: #01FFFF;"></div><span>Бирюзовый</span></div>
+    </div>
+    <div class="avoid-text"><i class="fas fa-times-circle"></i> избегайте этих цветов</div>
+  </section>
+
+  <!-- Форма опроса гостей -->
+  <section class="animate-on-scroll">
+    <h2 class="section-title">Пожалуйста, подтвердите присутствие</h2>
+    <div class="guest-form" id="guestFormContainer">
+      <form id="weddingForm">
+        <div class="form-group">
+          <label><i class="fas fa-user-friends"></i> Количество гостей с Вами:</label>
+          <input type="number" id="guestCount" min="0" max="20" value="1" step="1">
+        </div>
+
+        <div id="dynamicGuestsList"></div>
+
+        <div class="form-group">
+          <label><i class="fas fa-bed"></i> Необходим ли ночлег с 08.08.2026 на 09.08.2026?</label>
+          <input type="checkbox" id="overnight" style="width: auto; margin-left: 12px;"> <span>Да, нужен ночлег</span>
+        </div>
+        <div class="form-group">
+          <label><i class="fas fa-car"></i> Необходим ли трансфер во время свадьбы?</label>
+          <input type="checkbox" id="transfer" style="width: auto; margin-left: 12px;"> <span>Да, трансфер требуется</span>
+        </div>
+        <div class="form-group">
+          <label><i class="fas fa-calendar-alt"></i> Планируете ли остаться на второй день свадьбы?</label>
+          <input type="checkbox" id="secondDay" style="width: auto; margin-left: 12px;"> <span>Да, останемся на второй день</span>
+        </div>
+        <div class="form-group">
+          <label><i class="fas fa-pen"></i> Дополнительные пометки:</label>
+          <textarea rows="3" placeholder="Например: аллергия, особые пожелания, вегетарианство..."></textarea>
+        </div>
+        <button type="submit" class="submit-btn">Отправить ответ <i class="fas fa-envelope-open-text"></i></button>
+      </form>
+    </div>
+    <div style="text-align: center; margin: 1.5rem 0 0.5rem; font-size: 1.2rem; font-family: var(--font-serif);">
+      <i class="fas fa-star" style="color: var(--accent-gold); margin-right: 6px;"></i> С нетерпением ждем Вас отметить день рождения нашей семьи! <i class="fas fa-star" style="color: var(--accent-gold); margin-left: 6px;"></i>
+    </div>
+  </section>
+
+  <!-- футер -->
+  <div class="footer">
+    <i class="fas fa-feather-alt"></i> <i class="fas fa-heart"></i> <i class="fas fa-feather-alt"></i>
+    <p>Диана & Матвей · 08.08.2026</p>
+    <p style="font-size: 0.7rem;">С любовью и трепетом</p>
+  </div>
+</div>
+
+<script>
+  // ---------- АНИМАЦИЯ ПРИ СКРОЛЛЕ (улучшенная) ----------
+  const animatedElements = document.querySelectorAll('.animate-on-scroll');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15, rootMargin: "0px 0px -15px 0px" });
+  animatedElements.forEach(el => observer.observe(el));
+
+  // ---------- ТАЙМЕР до 08.08.2026 09:00 ----------
+  function updateTimer() {
+    const targetDate = new Date(2026, 7, 8, 9, 0, 0); // август = 7
+    const now = new Date();
+    const diff = targetDate - now;
+    if (diff <= 0) {
+      document.getElementById('days').innerText = '00';
+      document.getElementById('hours').innerText = '00';
+      document.getElementById('minutes').innerText = '00';
+      document.getElementById('seconds').innerText = '00';
+      return;
+    }
+    const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((diff % (86400000)) / (3600000));
+    const minutes = Math.floor((diff % 3600000) / 60000);
+    const seconds = Math.floor((diff % 60000) / 1000);
+    document.getElementById('days').innerText = days < 10 ? '0' + days : days;
+    document.getElementById('hours').innerText = hours < 10 ? '0' + hours : hours;
+    document.getElementById('minutes').innerText = minutes < 10 ? '0' + minutes : minutes;
+    document.getElementById('seconds').innerText = seconds < 10 ? '0' + seconds : seconds;
+  }
+  updateTimer();
+  setInterval(updateTimer, 1000);
+
+  // ---------- ДИНАМИЧЕСКИЙ СПИСОК ГОСТЕЙ (в зависимости от количества) ----------
+  const guestCountInput = document.getElementById('guestCount');
+  const dynamicContainer = document.getElementById('dynamicGuestsList');
+  let currentGuestFields = [];
+
+  function createGuestFields(count) {
+    dynamicContainer.innerHTML = '';
+    currentGuestFields = [];
+    if (count <= 0) {
+      const infoMsg = document.createElement('div');
+      infoMsg.className = 'form-group';
+      infoMsg.innerHTML = '<p style="color: #6c5b4b;"><i class="fas fa-info-circle"></i> Вы выбрали 0 гостей, форма без списка ФИО.</p>';
+      dynamicContainer.appendChild(infoMsg);
+      return;
+    }
+    const labelTitle = document.createElement('div');
+    labelTitle.innerHTML = '<label><i class="fas fa-id-card"></i> Список гостей (ФИО полностью):</label>';
+    dynamicContainer.appendChild(labelTitle);
+    
+    for (let i = 0; i < count; i++) {
+      const wrapper = document.createElement('div');
+      wrapper.className = 'guest-input-wrapper';
+      const icon = document.createElement('i');
+      icon.className = 'fas fa-user';
+      const input = document.createElement('input');
+      input.type = 'text';
+      input.placeholder = 'Иванов Иван Иванович';
+      input.setAttribute('data-guest-idx', i);
+      const errorSpan = document.createElement('div');
+      errorSpan.className = 'error-msg';
+      errorSpan.style.display = 'none';
+      wrapper.appendChild(icon);
+      wrapper.appendChild(input);
+      dynamicContainer.appendChild(wrapper);
+      dynamicContainer.appendChild(errorSpan);
+      currentGuestFields.push({ wrapper, input, errorSpan });
+    }
+  }
+
+  function updateGuestsList() {
+    let val = parseInt(guestCountInput.value, 10);
+    if (isNaN(val)) val = 1;
+    if (val < 0) val = 0;
+    if (val > 20) val = 20;
+    guestCountInput.value = val;
+    createGuestFields(val);
+  }
+  guestCountInput.addEventListener('input', updateGuestsList);
+  updateGuestsList();
+
+  // Валидация ФИО: три слова на русских буквах, каждое с заглавной
+  function validateFullName(name) {
+    const regex = /^[А-ЯЁ][а-яё]+ [А-ЯЁ][а-яё]+ [А-ЯЁ][а-яё]+$/;
+    return regex.test(name.trim());
+  }
+
+  // Обработка сабмита формы (заглушка + валидация)
+  const form = document.getElementById('weddingForm');
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    
+    let isValid = true;
+    currentGuestFields.forEach(field => {
+      field.errorSpan.style.display = 'none';
+      field.errorSpan.innerText = '';
+      field.input.style.borderBottom = '1px solid #ddd8cc';
+    });
+
+    const guestCount = parseInt(guestCountInput.value, 10);
+    if (guestCount > 0) {
+      for (let i = 0; i < currentGuestFields.length; i++) {
+        const field = currentGuestFields[i];
+        const nameValue = field.input.value.trim();
+        if (!nameValue) {
+          field.errorSpan.innerText = '❌ Поле обязательно для заполнения. Формат: Иванов Иван Иванович';
+          field.errorSpan.style.display = 'block';
+          field.input.style.borderBottom = '1px solid #c0392b';
+          isValid = false;
+        } else if (!validateFullName(nameValue)) {
+          field.errorSpan.innerText = '❌ Неверный формат. Используйте "Иванов Иван Иванович" (3 слова, русские буквы, заглавные)';
+          field.errorSpan.style.display = 'block';
+          field.input.style.borderBottom = '1px solid #c0392b';
+          isValid = false;
+        }
+      }
+    }
+
+    if (!isValid) {
+      const firstError = document.querySelector('.error-msg[style*="display: block"]');
+      if (firstError) firstError.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      return;
+    }
+
+    const guestNamesList = [];
+    if (guestCount > 0) {
+      currentGuestFields.forEach(field => {
+        guestNamesList.push(field.input.value.trim());
+      });
+    }
+
+    const formData = {
+      guestCount: guestCount,
+      guestsFullName: guestNamesList,
+      overnight: document.getElementById('overnight').checked,
+      transfer: document.getElementById('transfer').checked,
+      secondDayStay: document.getElementById('secondDay').checked,
+      additionalNotes: document.querySelector('textarea').value,
+      timestamp: new Date().toISOString()
+    };
+
+    console.log('📨 Отправка данных (заглушка):', formData);
+    alert(`✨ Спасибо, ${guestCount > 0 ? guestNamesList[0]?.split(' ')[0] || 'гость' : 'дорогой гость'}! Ваш ответ получен. (демо-режим, endpoint не настроен)`);
+    // Здесь будет реальный запрос позже
+  });
+
+  // стилизация чекбоксов
+  const styleCheckboxes = () => {
+    const checkboxes = document.querySelectorAll('input[type="checkbox"]');
+    checkboxes.forEach(cb => {
+      cb.style.width = '20px';
+      cb.style.height = '20px';
+      cb.style.marginRight = '8px';
+      cb.style.accentColor = 'var(--primary-dark)';
+    });
+  };
+  styleCheckboxes();
+</script>
+</body>
+</html>
